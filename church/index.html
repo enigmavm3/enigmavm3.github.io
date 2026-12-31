@@ -79,6 +79,8 @@
     .action:hover { background: #ffe7bd }
     .text-link { color: var(--red); border-bottom: 1px solid; margin-top: 22px; gap: 14px }
     .text-link:hover { color: var(--ink) }
+    .line-add { display: inline-block; margin-top: 26px; border-radius: 6px }
+    .line-add img { display: block; width: 155px; height: 48px; border-radius: 6px }
     .arrow { width: 28px; height: 18px }
     .top {
       position: absolute;
@@ -165,6 +167,9 @@
       letter-spacing: .06em;
     }
     .welcome .action { margin-top: 40px; text-shadow: none }
+    .welcome .enter { display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content }
+    .line-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; letter-spacing: .05em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px }
+    .line-link:hover { text-decoration-thickness: 2px }
     .light-picker {
       --position: 0%;
       position: absolute;
@@ -542,9 +547,12 @@
       </script>
       <div class="welcome">
         <h1 id="home-title" tabindex="-1">隨時，都可以<br>來到上帝面前</h1>
-        <a class="action" href="https://web-production-d1f4d802.up.railway.app/church/">
-          免費走進教堂 <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
+        <div class="enter">
+          <a class="action" href="https://web-production-d1f4d802.up.railway.app/church/">
+            免費走進教堂 <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="line-link" href="https://lin.ee/uEKOucQ">加入 LINE 好友</a>
+        </div>
       </div>
       <div class="light-picker" role="group" aria-label="拖曳或點選時段，看教堂一天的光" hidden>
         <div class="track"><div class="progress"></div></div>
@@ -645,6 +653,7 @@
           <h2>想聊聊今天的事嗎？</h2>
           <p>在 LINE 裡，用自己的話說說你遇到的事。線上教堂會先聽懂你的處境，再從 20 個聖經故事裡，陪你看看誰也走過類似的路。</p>
           <p>免費就可以在 LINE 對話。每月能聊多少，試用後公布。對話會在 7 天後刪除，你也可以隨時要求刪除自己的資料。</p>
+          <a class="line-add" href="https://lin.ee/uEKOucQ"><img src="img/line-add.png" width="232" height="72" alt="加入 LINE 好友"></a>
           <p class="note">回覆由 AI 產生，不是牧師，也不是上帝在對你說話。這些回覆不能取代醫療或專業協助。</p>
         </div>
         <figure class="dialog">
@@ -873,6 +882,7 @@
         <a href="#plans">方案說明</a>
         <a href="https://web-production-d1f4d802.up.railway.app/bible/">查聖經</a>
         <a href="https://web-production-d1f4d802.up.railway.app/church/">走進教堂</a>
+        <a href="https://lin.ee/uEKOucQ">LINE 好友</a>
       </div>
     </div>
     <div class="wrap links info-links">
