@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title>線上教堂</title>
+  <meta name="description" content="線上教堂是一座隨時可以免費走進去的 3D 教堂，用手機就能坐下、點燭、禱告和讀聖經。這裡也介紹 LINE 經文對話，以及「與上帝的記憶殿堂」的訂閱方案與目前進度。">
+  <link rel="canonical" href="https://triplehai.com/church/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <style>
+    /* Noto Serif TC，標題用字，SIL OFL 1.1 */
+    @font-face {
+      font-family: "Noto Serif TC";
+      src: url("./noto-serif-tc-titles.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    :root {
+      --paper: #f8f4ec;
+      --sand: #eee7db;
+      --ink: #32251f;
+      --body: #594d44;
+      --wood: #241b18;
+      --ivory: #fff9ec;
+      --gold: #efcf96;
+      --red: #863e2b;
+      --rule: #cfc3b2;
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --gutter: clamp(24px, 7.5vw, 138px);
+      --space: clamp(72px, 9vw, 154px);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, figure, blockquote, ul { margin: 0 }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 17px/1.95 var(--sans);
+      line-break: strict;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+    h1, h2, h3, blockquote, .brand {
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    h1, h2 { font-size: clamp(32px, 3vw, 52px); letter-spacing: .035em }
+    p + p { margin-top: 1em }
+    a { color: inherit; text-decoration: none }
+    button { color: inherit; font: inherit; cursor: pointer; padding: 0; border: 0; background: none }
+    button:disabled { cursor: default }
+    :focus-visible { outline: 3px solid #3973a0; outline-offset: 5px }
+    .night :focus-visible, .top :focus-visible { outline-color: #ffdb8c }
+    h1:focus, .info h2:focus { outline: none }
+    img, picture { display: block; width: 100%; height: auto }
+    picture img { height: 100%; object-fit: cover }
+    svg { display: block; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5 }
+    .defs { position: absolute; width: 0; height: 0 }
+    .wrap { width: min(calc(100% - 2 * var(--gutter)), 1280px); margin-inline: auto }
+    .night { background: var(--wood); color: var(--ivory) }
+    .action, .text-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      font-weight: 500;
+      min-height: 46px;
+    }
+    .action {
+      color: var(--ink);
+      background: #f3d7a6;
+      border-radius: 50px;
+      letter-spacing: .055em;
+      min-height: 56px;
+      padding: 10px 28px;
+    }
+    .action:hover { background: #ffe7bd }
+    .text-link { color: var(--red); border-bottom: 1px solid; margin-top: 22px; gap: 14px }
+    .text-link:hover { color: var(--ink) }
+    .arrow { width: 28px; height: 18px }
+    .top {
+      position: absolute;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 5vw;
+      color: var(--ivory);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      gap: 13px;
+      font-size: 24px;
+      letter-spacing: .105em;
+    }
+    .mark { width: 30px; height: 42px; color: var(--gold) }
+    nav { display: flex; gap: clamp(26px, 3vw, 56px); align-items: center }
+    nav a {
+      font-weight: 500;
+      font-size: 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      position: relative;
+    }
+    .bible-link { gap: 10px; border: 1px solid #fff9ec99; border-radius: 30px; padding: 0 20px }
+    .bible-link:hover { border-color: currentColor }
+    nav a:not(.bible-link)::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0;
+    }
+    body:not(.at-plans) .nav-home::after, body.at-plans .nav-plans::after,
+    nav a:not(.bible-link):hover::after { opacity: 1 }
+    #plans { display: none; scroll-margin-top: 120px }
+    .at-plans #plans { display: block }
+    body.at-plans #home { display: none }
+    body.at-plans .top { position: relative; background: var(--wood) }
+
+    /* 同一個位置，四個時刻 */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: max(660px, 100vh);
+      min-height: max(660px, 100svh);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #171719;
+    }
+    .daylight, .daylight picture, .hero::before {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      z-index: -2;
+    }
+    .daylight picture { z-index: auto; opacity: 0; transition: opacity .6s ease-in-out }
+    .daylight picture:first-of-type { opacity: 1 }
+    .daylight.scrubbing picture { transition: none }
+    .hero::before {
+      content: "";
+      z-index: -1;
+      background:
+        linear-gradient(to bottom, rgba(16,11,9,.75), transparent 22%, transparent 67%, rgba(12,9,8,.9)),
+        linear-gradient(to right, rgba(16,11,9,.67), rgba(16,11,9,.48) 29%, transparent 50%);
+    }
+    .welcome {
+      margin: 118px 0 158px max(8vw, (100vw - 1510px) / 2);
+      text-shadow: 0 2px 5px #100a0766, 0 2px 18px #100a0777;
+    }
+    .welcome h1 {
+      font-size: clamp(48px, 4.55vw, 88px);
+      line-height: 1.43;
+      letter-spacing: .06em;
+    }
+    .welcome .action { margin-top: 40px; text-shadow: none }
+    .light-picker {
+      --position: 0%;
+      position: absolute;
+      bottom: clamp(28px, 5.3svh, 76px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(38vw, 570px);
+      min-width: 416px;
+      height: 100px;
+      color: #fffaf0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .light-picker[hidden] { display: none }
+    .stops { display: flex; justify-content: space-between; margin-inline: -32px; height: 100% }
+    .stops button {
+      display: flex;
+      width: 64px;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      font-size: 15px;
+      letter-spacing: .075em;
+      text-shadow: 0 1px 6px #170e0a;
+      padding: 4px 0 0;
+    }
+    .stops svg { width: 26px; height: 26px; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; filter: drop-shadow(0 1px 3px #120900) }
+    .stops button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      transform: translateY(-50%);
+      background: currentColor;
+      border-radius: 50%;
+    }
+    .stops button[aria-pressed=true], .stops button:hover { color: #ffda98 }
+    .track, .progress, .knob { position: absolute; top: 50%; pointer-events: none }
+    .track { width: 100%; height: 1px; background: #fff7e6aa }
+    .progress { width: var(--position); height: 1px; background: #ffd38b; top: 0 }
+    .knob {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffe1a7;
+      box-shadow: 0 0 12px #f7b450;
+      left: var(--position);
+      transform: translate(-50%, -50%);
+    }
+    .knob::before { content: ""; position: absolute; inset: -6px; border: 1px solid #ffe1a7; border-radius: 50% }
+    .light-picker input {
+      position: absolute;
+      width: calc(100% + 44px);
+      height: 44px;
+      top: calc(50% - 22px);
+      left: -22px;
+      margin: 0;
+      cursor: ew-resize;
+      opacity: 0;
+      touch-action: pan-y;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .light-picker input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 44px; height: 44px }
+    .light-picker input::-moz-range-thumb { width: 44px; height: 44px; border: none }
+    .light-picker:has(input:focus-visible) .knob { outline: 3px solid white; outline-offset: 9px }
+
+    /* 走進教堂 */
+    .split { display: grid; grid-template-columns: 1.36fr 1fr; align-items: center; gap: 7vw }
+    .split picture { position: relative }
+    .split picture img { position: absolute; inset: 0 }
+    .copy p { color: var(--body); max-width: 30em }
+    .night .copy p { color: #e1d5c7 }
+    .copy h2 { margin-bottom: 24px }
+    .door { padding-block: var(--space) }
+    .door picture { aspect-ratio: 1.95; overflow: hidden }
+    .door img { object-position: 50% 0; transform: scale(1.32); transform-origin: 50% 0 }
+    .pew { position: relative; isolation: isolate; text-align: center; padding: 0 20px 5vw; display: grid; align-content: end; min-height: 50vw }
+    .pew picture, .pew::before { position: absolute; inset: 0; height: 100%; z-index: -2 }
+    .pew::before { content: ""; z-index: -1; background: linear-gradient(transparent 46%, #1b110ce8) }
+    .pew h2 { font-size: clamp(28px, 2.55vw, 46px) }
+    .prayer { padding-block: var(--space) }
+    .candles { grid-template-columns: .9fr 1.4fr }
+    .candles picture { aspect-ratio: 1.52 }
+    .quiet { width: 87%; margin: 8vw auto 0; grid-template-columns: 1fr 1.07fr }
+    .quiet picture { aspect-ratio: 1.6 }
+    .verse { text-align: center; padding: var(--space) 20px 0; color: var(--gold) }
+    blockquote { font-size: clamp(23px, 2.1vw, 39px); line-height: 1.9; letter-spacing: .05em }
+    .verse figcaption { margin-top: 18px; color: #e1d5c7; font-size: 15px }
+    .reading { padding-block: var(--space) }
+    .reading picture { aspect-ratio: 1.38 }
+    .conversation { background: var(--sand); padding-block: var(--space) }
+    .conversation .split { grid-template-columns: .91fr 1fr }
+    .note, .copy .note { font-size: 15px; color: #68594d }
+    .conversation .note { padding-top: 20px; border-top: 1px solid var(--rule); margin-top: 26px }
+    .dialog { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; font-size: 16px }
+    .dialog figcaption { font-size: 14px; align-self: center; display: flex; gap: 14px; align-items: center; color: var(--body) }
+    .dialog figcaption::before, .dialog figcaption::after { content: ""; height: 1px; width: 46px; background: #b4a38c }
+    .dialog p { padding: 13px 20px; border-radius: 18px 18px 18px 3px; background: #fffcf6; max-width: 87%; line-height: 1.8; margin: 0 }
+    .dialog .you { align-self: flex-end; background: #34455a; color: white; border-radius: 18px 18px 3px 18px }
+    .closing { position: relative; text-align: center; isolation: isolate; padding: clamp(280px, 33vw, 560px) 20px 70px }
+    .closing picture, .closing::before { position: absolute; inset: 0; height: 100%; z-index: -2 }
+    .closing::before { content: ""; z-index: -1; background: linear-gradient(transparent 30%, #190e08e8) }
+    .closing p { margin: 0 0 26px; font: 600 clamp(26px, 2.4vw, 40px)/1.6 var(--serif); text-wrap: balance }
+    .closing .text-link { color: var(--ivory); margin: 0 0 0 36px }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 42px; gap: 26px }
+    footer .brand { font-size: 19px }
+    footer .mark { width: 23px; height: 34px }
+    footer .links { display: flex; gap: 30px; font-size: 15px; flex-wrap: wrap; justify-content: center }
+    footer .links a { display: inline-flex; align-items: center; min-height: 44px }
+    footer .links a:hover { text-decoration: underline; text-underline-offset: 6px }
+    footer .wrap:first-child { padding-bottom: 12px }
+    footer .wrap.info-links { justify-content: flex-end; padding-top: 0 }
+
+    /* 方案說明 */
+    .overview { display: grid; grid-template-columns: 1fr 43% }
+    .overview figure, .memory figure { position: relative; background: var(--wood) }
+    .overview picture { position: absolute; inset: 0; height: 100% }
+    .overview figcaption, .memory figcaption {
+      position: absolute; inset: auto 0 0; padding: 48px 24px 16px;
+      color: var(--ivory); font-size: 15px; background: linear-gradient(transparent, #180d07df);
+    }
+    .overview picture img { object-position: center 60% }
+    .plan-list { padding: clamp(50px, 5vw, 90px) 6vw clamp(50px, 5vw, 90px) var(--gutter) }
+    .plan-list > p { margin: 12px 0 36px; color: var(--body); text-wrap: balance }
+    .plan-list > p span { display: inline-block }
+    .plan-list article { border-top: 1px solid var(--rule); padding: 22px 0 }
+    .plan-list article p { margin-top: 6px; color: var(--body); font-size: 16px; text-wrap: balance }
+    @media (min-width: 1100px) {
+      .plan-list article br { display: none }
+    }
+    .plan-list h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: clamp(21px, 1.72vw, 34px) }
+    .price { color: var(--red); white-space: nowrap; font-size: 1.22em }
+    .unit { font: 400 15px var(--sans); letter-spacing: 0; margin-left: 5px }
+    .plan-list .action { margin-top: 14px; background: var(--wood); color: var(--ivory) }
+    .plan-list .action:hover { background: var(--red) }
+    .compare { padding-block: var(--space); background: var(--sand) }
+    .compare h2 { margin-bottom: 12px }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; line-height: 1.65; font-size: 16px }
+    th, td { border-bottom: 1px solid var(--rule); padding: 22px 14px; text-align: center; font-weight: 400 }
+    thead th { font: 600 22px var(--serif); background: var(--wood); color: var(--ivory); position: sticky; top: 0; z-index: 1 }
+    thead th:first-child { width: 20% }
+    tbody th { font-weight: 500; text-align: left }
+    td { color: var(--body); text-wrap: balance }
+    td span { white-space: nowrap }
+    td[colspan="2"] { background: #ffffff50 }
+    tr:last-child > * { border-bottom: none }
+    td button:disabled { border: 1px solid #aa9985; color: #665746; border-radius: 40px; padding: 5px 22px; min-height: 46px }
+    td .text-link { margin: 0 }
+    .limits { margin-bottom: 24px; color: var(--body) }
+    .common { margin-top: 32px; border-top: 1px solid #a89884; padding-top: 32px; display: grid; grid-template-columns: 1fr 3fr; gap: 24px }
+    .common h3 { font-size: 23px }
+    .common ul { padding-left: 1.2em; color: var(--body); font-size: 16px }
+    .common li + li { margin-top: 8px }
+    .memory { padding-block: var(--space); grid-template-columns: 1fr 1.24fr }
+    .memory picture { aspect-ratio: 1.23 }
+    .gallery { padding-block: var(--space) }
+    .gallery .split { grid-template-columns: 1.6fr .85fr; gap: 6vw }
+    .gallery h2 { font-size: clamp(27px, 2.4vw, 42px); margin-bottom: 18px }
+    .gallery figcaption p { font-size: 15px; color: #e1d5c7; line-height: 1.9 }
+    .gallery figcaption .artwork { font: 600 23px/1.7 var(--serif); color: var(--ivory); border-top: 1px solid #ffffff42; margin-top: 35px; padding-top: 28px; margin-left: -.5em }
+    .faq { padding-block: var(--space); max-width: 940px }
+    .faq h2 { margin-bottom: 34px }
+    .info { padding-top: 0; scroll-margin-top: 34px }
+    .info > p, .info address { color: var(--body); font-style: normal }
+    .info span { display: inline-block }
+    .info a { color: var(--red); text-decoration: underline; text-underline-offset: .2em }
+    .info > p + details { margin-top: 24px }
+    .info details p + p { margin-top: 0 }
+    details { border-top: 1px solid var(--rule) }
+    details:last-child { border-bottom: 1px solid var(--rule) }
+    summary { font-size: 19px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 23px 0; cursor: pointer; list-style: none; line-height: 1.7 }
+    summary::-webkit-details-marker { display: none }
+    summary::after { content: "+"; font: 300 27px/1 var(--sans); color: var(--red) }
+    details[open] summary::after { content: "−" }
+    details p { padding: 0 30px 26px 0; color: var(--body) }
+
+    @media (max-width: 980px) {
+      body { font-size: 16px }
+      .split, .conversation .split, .gallery .split { gap: 5vw; grid-template-columns: 1fr 1fr }
+      .quiet { width: 100% }
+      .reading picture, .candles picture { aspect-ratio: 1 }
+      .overview { grid-template-columns: 1fr 36% }
+      .plan-list { padding-inline: 5vw }
+      .plan-list h2 { font-size: 20px }
+      .hero::before {
+        background:
+          linear-gradient(to bottom, #120c0abf, transparent 23%, transparent 60%, #100c0aeb),
+          linear-gradient(to right, #130c09aa, transparent 72%);
+      }
+      .welcome { margin-left: 6vw }
+      .welcome h1 { font-size: clamp(39px, 5.4vw, 50px) }
+    }
+
+    @media (max-width: 740px), (max-width: 980px) and (orientation: portrait) {
+      .hero { min-height: max(640px, 100vh); min-height: max(640px, 100svh) }
+      .hero::before { background: linear-gradient(#120c0acc, #150e0b87 24%, transparent 35%, transparent 54%, #110a0866 70%, #0e0a09ed) }
+      .daylight img { object-position: center 36% }
+      .welcome { margin: 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: clamp(102px, 13.5svh, 160px) 0 clamp(156px, 21svh, 226px); text-align: center }
+      .welcome h1 { font-size: clamp(34px, min(9.8vw, 4.9svh), 54px); line-height: 1.42; letter-spacing: .075em }
+      .light-picker { min-width: 0; width: min(72%, 420px); bottom: clamp(20px, 4.2svh, 50px); height: 94px }
+      .stops svg { width: 24px; height: 24px }
+      .stops button { font-size: 14px }
+    }
+    @media (max-width: 740px) {
+      :root { --gutter: 6.4vw; --space: 66px }
+      .top { padding: 14px 5vw }
+      .brand { font-size: 18px; gap: 8px; letter-spacing: .065em }
+      .mark { width: 22px; height: 32px }
+      nav { gap: 12px }
+      nav a { font-size: 14px }
+      .bible-link { padding: 0 13px }
+      .bible-link svg { display: none }
+      .action { min-height: 54px; font-size: 16px; padding-inline: 24px }
+      h1, h2 { font-size: clamp(27px, 7vw, 36px) }
+      .split, .conversation .split, .gallery .split, .overview, .common {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+      }
+      .copy h2 { margin-bottom: 16px }
+      .copy p { max-width: none }
+      .door { flex-direction: column-reverse; padding-bottom: 0 }
+      .door picture { width: 100vw; margin-left: calc(-1 * var(--gutter)); aspect-ratio: 1.62 }
+      .door img { transform: scale(1.43) }
+      .pew { min-height: min(138vw, 88svh); padding-bottom: 52px }
+      .pew h2 { font-size: 25px }
+      .prayer { padding-top: 46px }
+      .candles { flex-direction: column-reverse }
+      .candles picture { aspect-ratio: .97 }
+      .candles h2 br { display: none }
+      .quiet { margin-top: 60px }
+      .quiet picture { aspect-ratio: 1.45 }
+      .verse { padding-inline: 0 }
+      blockquote { font-size: 21px }
+      .reading picture { aspect-ratio: 1.05 }
+      .reading img { object-position: 50% 37% }
+      .dialog { gap: 12px }
+      .dialog p { padding: 11px 16px; max-width: 93% }
+      .closing { padding: 92vw 18px 44px }
+      .closing img { object-position: 50% 56% }
+      .closing .text-link { display: flex; width: fit-content; margin: 16px auto 0 }
+      .closing p { font-size: min(5.95vw, 26px) }
+      footer .wrap { flex-direction: column; gap: 12px; padding-block: 30px }
+      footer .links { gap: 19px; font-size: 14px }
+      footer .wrap.info-links { flex-direction: row; justify-content: center }
+      .overview { gap: 0 }
+      .overview figure { height: 80vw }
+      .overview picture img { object-position: center }
+      .plan-list { padding: 32px var(--gutter) 34px }
+      .plan-list > p { margin: 8px 0 25px }
+      .plan-list article { padding: 16px 0 }
+      .plan-list h2 { font-size: clamp(18px, 4.9vw, 23px); letter-spacing: 0 }
+      .plan-list article p { line-height: 1.8 }
+      .unit { font-size: 13px; margin-left: 3px }
+      .compare .wrap { width: 100% }
+      .compare h2, .limits, .common { margin-inline: var(--gutter) }
+      table, thead, tbody { display: block }
+      thead { position: sticky; top: 0; z-index: 1 }
+      tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+      thead th:first-child { display: none }
+      thead th { font-size: 17px; padding: 14px 0 }
+      tbody { padding-inline: 3vw }
+      tbody tr { padding-block: 14px; border-bottom: 1px solid var(--rule) }
+      tbody tr:last-child { border: 0 }
+      tbody th, tbody td { display: block; align-content: center; text-align: center; padding: 6px 4px; border: 0 }
+      tbody th, td[colspan="3"] { grid-column: span 3 }
+      tbody th { color: var(--red) }
+      td { font-size: clamp(14px, 4vw, 16px) }
+      td[colspan="2"] { grid-column: span 2; background: transparent }
+      td + td { border-left: 1px solid #c8baa6 }
+      td button:disabled { padding: 4px; font-size: 14px; background: none; width: 25vw }
+      .common { gap: 15px; margin-top: 25px }
+      .memory figure { order: -1 }
+      .memory picture { aspect-ratio: .8 }
+      .memory img { object-position: center 60% }
+      .gallery .split { gap: 28px }
+      .gallery figcaption .artwork { margin-top: 22px; padding-top: 22px; font-size: 20px }
+      summary { font-size: 17px; padding-block: 20px; text-wrap: balance }
+      .faq h2 { margin-bottom: 24px }
+    }
+    @media (max-width: 380px) {
+      nav { gap: 5px }
+      .brand { font-size: 17px; gap: 6px }
+      .bible-link { padding-inline: 10px }
+      footer .links { gap: 13px }
+    }
+    @media (prefers-color-scheme: dark) {
+      #plans {
+        --paper: #231c18; --sand: #1b1613; --rule: #594537; --ink: #fff5e4; --body: #e0d2c2;
+        --red: #f1bc87; background: var(--paper); color: var(--ink);
+      }
+      .plan-list .action { background: var(--gold); color: var(--wood) }
+      .plan-list .action:hover { background: var(--ivory) }
+      #plans :focus-visible { outline-color: var(--gold) }
+      thead th { background: #392b22 }
+      td + td { border-color: var(--rule) }
+      td button:disabled { color: var(--body); border-color: #8e7764 }
+      td[colspan="2"] { background: #ffffff08 }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important }
+    }
+  </style>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="window" viewBox="0 0 32 44">
+      <path d="M1.5 42V21Q1.5 9 16 1.5Q30.5 9 30.5 21V42ZM6 42V21Q6 12 16 6.5Q26 12 26 21V42"/>
+      <path d="M16 14V42M9 22H23" stroke-width="2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 28 18">
+      <path d="M0 9H26M18 2L26 9L18 16"/>
+    </symbol>
+  </svg>
+  <header class="top">
+    <a class="brand" href="#home"><svg class="mark" aria-hidden="true"><use href="#window"/></svg>線上教堂</a>
+    <nav aria-label="主選單">
+      <a class="nav-home" href="#home">首頁</a>
+      <a class="nav-plans" href="#plans">方案</a>
+      <a class="bible-link" href="https://web-production-d1f4d802.up.railway.app/bible/">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6Q7 3 1.5 4.5V19Q7 17.5 12 20.5Q17 17.5 22.5 19V4.5Q17 3 12 6V20.5"/>
+        </svg>查聖經
+      </a>
+    </nav>
+  </header>
+  <main id="home" aria-labelledby="home-title">
+    <section class="hero night" aria-labelledby="home-title">
+      <div class="daylight">
+        <noscript>
+          <picture>
+            <source media="(orientation: portrait)" srcset="img/tall-nave-1640.webp" width="1080" height="1920">
+            <img src="img/wide-nave-1640.webp" width="2000" height="1125" alt="傍晚的光斜照在教堂中殿的石柱和木椅上">
+          </picture>
+        </noscript>
+      </div>
+      <script>
+        const scenes = [
+          { name: '清晨', file: '0700', alt: '清晨的光從右側高窗落在教堂的長椅上' },
+          { name: '正午', file: '1200', alt: '正午的彩窗在中殿走道上映出彩色光斑' },
+          { name: '傍晚', file: '1640', alt: '傍晚的光斜照在教堂中殿的石柱和木椅上' },
+          { name: '夜晚', file: '2030', alt: '夜晚，中殿兩側的石柱映著暖黃燭光' }
+        ];
+        const hour = new Date().getHours();
+        const initial = hour < 5 || hour >= 19 ? 3 : hour < 10 ? 0 : hour < 15 ? 1 : 2;
+        const daylight = document.querySelector('.daylight');
+        const frames = [];
+
+        function loadScene(index) {
+          if (frames[index]) return frames[index];
+          const scene = scenes[index];
+          const frame = document.createElement('picture');
+          const portrait = document.createElement('source');
+          portrait.media = '(orientation: portrait)';
+          portrait.srcset = 'img/tall-nave-' + scene.file + '.webp';
+          portrait.width = 1080;
+          portrait.height = 1920;
+          frame.append(portrait);
+          const img = new Image(2000, 1125);
+          img.alt = scene.alt;
+          img.fetchPriority = index === initial ? 'high' : 'low';
+          frame.append(img);
+          img.src = 'img/wide-nave-' + scene.file + '.webp';
+          frame.style.zIndex = index;
+          frame.setAttribute('aria-hidden', 'true');
+          daylight.append(frame);
+          frames[index] = frame;
+          return frame;
+        }
+        if (!location.hash || location.hash === '#home') loadScene(initial);
+      </script>
+      <div class="welcome">
+        <h1 id="home-title" tabindex="-1">隨時，都可以<br>來到上帝面前</h1>
+        <a class="action" href="https://web-production-d1f4d802.up.railway.app/church/">
+          免費走進教堂 <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+      <div class="light-picker" role="group" aria-label="拖曳或點選時段，看教堂一天的光" hidden>
+        <div class="track"><div class="progress"></div></div>
+        <div class="stops">
+          <button type="button" aria-pressed="false">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M2 20H26M6 24H22M7 20A7 7 0 0 1 21 20M4 12L6 14M24 12L22 14M14 10V2M10.5 5.5L14 2L17.5 5.5"/>
+            </svg>清晨
+          </button>
+          <button type="button" aria-pressed="false">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <circle cx="14" cy="14" r="6.2"/>
+              <path d="M14 1V4M14 24V27M1 14H4M24 14H27M4.8 4.8L7 7M21 21L23.2 23.2M4.8 23.2L7 21M21 7L23.2 4.8"/>
+            </svg>正午
+          </button>
+          <button type="button" aria-pressed="false">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M2 20H26M6 24H22M7 20A7 7 0 0 1 21 20M4 12L6 14M24 12L22 14M14 10V2M10.5 6.5L14 10L17.5 6.5"/>
+            </svg>傍晚
+          </button>
+          <button type="button" aria-pressed="false">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M13 3A11 11 0 1 0 25 16A10 10 0 0 1 13 3ZM21 3V9M18 6H24"/>
+            </svg>夜晚
+          </button>
+        </div>
+        <div class="knob"></div>
+        <input type="range" min="0" max="3" step="1" aria-label="切換教堂光線">
+      </div>
+    </section>
+
+
+    <section class="door wrap split">
+      <picture>
+        <img loading="lazy" src="img/wide-door-open.webp" width="2000" height="1125" alt="半開的木門裡，兩排長椅通往十字架">
+      </picture>
+      <div class="copy">
+        <h2>推開門，慢慢走</h2>
+        <p>用手機瀏覽器就能走進這座 3D 教堂，不用下載 App。從中間的走道到兩旁的角落，你都可以走過去看看。</p>
+        <p>教堂裡的光跟著台北的時間變。清晨，光從一側的高窗照進來。到了傍晚，光線轉暖，入夜就只剩下燭光。</p>
+      </div>
+    </section>
+
+    <section class="pew night">
+      <picture>
+        <source media="(orientation: portrait)" srcset="img/tall-pew.webp" width="1080" height="1920">
+        <img loading="lazy" src="img/wide-pew.webp" width="2000" height="1125" alt="坐在木頭長椅上，抬頭望見前方的玫瑰窗">
+      </picture>
+      <h2>想坐哪一張椅子，都可以。</h2>
+    </section>
+
+    <div class="prayer night">
+      <div class="wrap">
+        <section class="candles split">
+          <div class="copy">
+            <h2>為想念的人<br>點一盞蠟燭</h2>
+            <p>心裡正惦記著誰嗎？走到燭台前，為那個人點一盞蠟燭。要是想禱告，卻不知道怎麼開口，也可以跟著禱告。</p>
+          </div>
+          <picture>
+            <source media="(orientation: portrait)" srcset="img/tall-candles.webp" width="1080" height="1920">
+            <img loading="lazy" src="img/wide-candles.webp" width="2000" height="1125" alt="夜裡的燭架上，有幾盞小蠟燭亮著">
+          </picture>
+        </section>
+        <section class="quiet split">
+          <picture>
+            <img loading="lazy" src="img/wide-booth.webp" width="1664" height="1040" alt="夜裡的木造告解室，格柵透出暖光，中間垂著紅色布簾">
+          </picture>
+          <div class="copy">
+            <h2>在告解室裡</h2>
+            <p>有些話，說出來或寫下來都可以。<br>在這裡說的、寫的，不會留下，也不會傳出去。</p>
+          </div>
+        </section>
+        <figure class="verse">
+          <blockquote>耶和華靠近傷心的人、拯救靈性痛悔的人。</blockquote>
+          <figcaption>詩篇 34:18</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="reading wrap split">
+      <picture>
+        <source media="(orientation: portrait)" srcset="img/tall-book.webp" width="1080" height="1920">
+        <img loading="lazy" src="img/wide-book.webp" width="2000" height="1125" alt="木製讀經台上，紅色書帶垂在攤開的聖經中間">
+      </picture>
+      <div class="copy">
+        <h2>翻開讀經台上的聖經</h2>
+        <p>每天都有一節經文可以讀。也可以自己翻閱整本聖經，讀的是 1919 年和合本。</p>
+        <p>記得章節，就輸入「約3:16」直接翻到。只想到一個詞，也可以試著查「安慰」。</p>
+        <a class="text-link" href="https://web-production-d1f4d802.up.railway.app/bible/">
+          查聖經 <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="conversation">
+      <div class="wrap split">
+        <div class="copy">
+          <h2>想聊聊今天的事嗎？</h2>
+          <p>在 LINE 裡，用自己的話說說你遇到的事。線上教堂會先聽懂你的處境，再從 20 個聖經故事裡，陪你看看誰也走過類似的路。</p>
+          <p>免費就可以在 LINE 對話。每月能聊多少，試用後公布。對話會在 7 天後刪除，你也可以隨時要求刪除自己的資料。</p>
+          <p class="note">回覆由 AI 產生，不是牧師，也不是上帝在對你說話。這些回覆不能取代醫療或專業協助。</p>
+        </div>
+        <figure class="dialog">
+          <figcaption>對話示意</figcaption>
+          <p class="you" role="group" aria-label="使用者">最近好累，躺下去又睡不著。</p>
+          <p role="group" aria-label="線上教堂">累成這樣還睡不著，真的很磨人。是事情太多，還是心裡停不下來？</p>
+          <p class="you" role="group" aria-label="使用者">都有吧。也不知道能跟誰說。</p>
+          <p role="group" aria-label="線上教堂">聖經裡也有一個人，累到在樹下睡著了。有人叫醒他，沒有問他怎麼了，只叫他起來吃點東西。想聽聽他的故事嗎？</p>
+          <p class="you" role="group" aria-label="使用者">好。</p>
+        </figure>
+      </div>
+    </section>
+    <div class="closing night">
+      <picture>
+        <source media="(orientation: portrait)" srcset="img/tall-altar.webp" width="1080" height="1920">
+        <img loading="lazy" src="img/wide-altar.webp" width="2000" height="1125" alt="十字架前的石階與兩側燭火">
+      </picture>
+      <p>告解室、禱告、點燭，永遠免費。</p>
+      <a class="action" href="https://web-production-d1f4d802.up.railway.app/church/">
+        走進教堂 <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a class="text-link" href="#plans">看看方案</a>
+    </div>
+  </main>
+
+  <main id="plans" aria-labelledby="plans-title">
+    <section class="overview">
+      <div class="plan-list">
+        <h1 id="plans-title" tabindex="-1">方案說明</h1>
+        <p><span>現在就能免費走進教堂。</span><span>訂閱還沒開放，不收任何款項。</span></p>
+        <article>
+          <h2>線上教堂<span class="price">0<span class="unit">元</span></span></h2>
+          <p>一座安靜的教堂，隨時可以進來坐坐。</p>
+        </article>
+        <article>
+          <h2>與上帝的記憶殿堂<span class="price">299<span class="unit">元／月</span></span></h2>
+          <p>把在 LINE 談過的經文和故事留成彩窗與畫。<br>牆上最多掛 12 扇彩窗。</p>
+        </article>
+        <article>
+          <h2>與上帝的記憶殿堂<span class="price">499<span class="unit">元／月</span></span></h2>
+          <p>包含 299 元方案的全部內容。<br>教堂更高、更長，牆上最多掛 24 扇彩窗。</p>
+        </article>
+        <a class="action" href="https://web-production-d1f4d802.up.railway.app/church/">
+          免費走進教堂 <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+      <figure>
+        <picture>
+          <source media="(max-width: 740px)" srcset="img/plans-grand-wide.webp" width="1300" height="1040">
+          <img loading="lazy" src="img/plans-grand.webp" width="1080" height="1420" alt="大教堂的長椅沿著中殿延伸，拱頂下方是玫瑰窗與十字架">
+        </picture>
+        <figcaption>499 元方案的教堂</figcaption>
+      </figure>
+    </section>
+
+    <section class="compare">
+      <div class="wrap">
+        <h2 id="compare-title">各方案有什麼不同？</h2>
+        <p class="limits" id="limits">每月能聊多少，試用後公布。</p>
+        <table aria-labelledby="compare-title" aria-describedby="limits">
+          <thead>
+            <tr>
+              <th scope="col">每月費用</th>
+              <th scope="col">免費</th>
+              <th scope="col">299 元</th>
+              <th scope="col">499 元</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">LINE 經文對話</th>
+              <td>可以在 LINE 對話</td><td>對話上限較高</td><td>對話上限最高</td>
+            </tr>
+            <tr>
+              <th scope="row">每日經文</th>
+              <td>每天一節</td>
+              <td colspan="2">每天一節，可選<span>平安</span>、<span>安慰</span>、<span>盼望</span>、<span>勇氣</span>、<span>智慧</span></td>
+            </tr>
+            <tr>
+              <th scope="row">讀經台上的聖經</th>
+              <td>整本和合本</td>
+              <td colspan="2">整本和合本，還能<span>換封面</span>、<span>印名字</span>、<span>夾書籤</span>、<span>寫一句話</span></td>
+            </tr>
+            <tr>
+              <th scope="row">經文與故事</th>
+              <td>在對話中閱讀</td>
+              <td colspan="2">可在 LINE 對話中選擇留下彩窗、畫作與故事中的物品</td>
+            </tr>
+            <tr>
+              <th scope="row">牆上的彩窗</th>
+              <td>原有的彩窗</td><td>最多留 12 扇</td><td>最多留 24 扇</td>
+            </tr>
+            <tr>
+              <th scope="row">3D 教堂</th>
+              <td>原有的教堂</td><td>原有的教堂</td><td>更高、更長</td>
+            </tr>
+            <tr>
+              <th scope="row">開放狀態</th>
+              <td><a class="text-link" href="https://web-production-d1f4d802.up.railway.app/church/">走進教堂</a></td>
+              <td><button type="button" disabled aria-label="299 元訂閱還沒開放">還沒開放</button></td>
+              <td><button type="button" disabled aria-label="499 元訂閱還沒開放">還沒開放</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="common">
+          <h3>每個方案都一樣</h3>
+          <ul>
+            <li>用手機瀏覽器就能進入教堂，自由走動、坐下來。告解室、禱告、點燭永遠免費。告解室不算則數。</li>
+            <li>可以按章節或字詞查整本聖經（1919 年和合本）。經文對話裡有 20 個聖經故事。</li>
+            <li>求助永遠免費。說到想結束生命、被人傷害或有立即危險時，會提供求助電話（1925、113、110、119），不分方案，也不算則數。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="memory wrap split">
+      <div class="copy">
+        <h2>想把這扇窗留下來嗎？</h2>
+        <p>兩個訂閱方案的彩窗和畫作，都只能從 LINE 對話中取得。聊到一段經文或故事，按下「把這扇窗留在我的教堂」才會留下。</p>
+        <p>畫面上只有聖經故事和經文，不會寫出你說過的事。</p>
+        <p>299 元方案的牆上最多掛 12 扇，499 元方案最多掛 24 扇。掛滿後再留一扇，最早掛上的那扇會收進收藏，隨時可以換回來。</p>
+      </div>
+      <figure>
+        <picture>
+          <source media="(orientation: portrait)" srcset="img/plans-wall-tall.webp" width="1080" height="1340">
+          <img loading="lazy" src="img/plans-wall.webp" width="1440" height="1120" alt="一般教堂的側廊裡，兩扇彩窗之間掛著一幅耶穌的畫像">
+        </picture>
+        <figcaption>299 元方案的教堂</figcaption>
+      </figure>
+    </section>
+    <section class="gallery night">
+      <figure class="wrap split">
+        <img loading="lazy" src="paintings/sea.webp" width="1400" height="960" alt="基督站在加利利海岸邊，望向風浪中的帆船">
+        <figcaption>
+          <h2>彩窗與聖經畫作</h2>
+          <p>100 段經文與故事，每一段都有一扇彩窗、一幅畫。像彼得在加利利海邊的故事，就能在這幅畫裡重溫。</p>
+          <p>其中 94 幅是公有領域或以 CC0 釋出的畫作，另有 6 幅由 AI 生成，均已標示。新做的 80 扇彩窗也由 AI 生成。</p>
+          <p class="artwork">〈加利利海邊的基督〉</p>
+          <p>丁托列托畫派（可能為蘇斯特里斯）<br>約 1570 年代<br>美國華盛頓國家藝廊</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap faq">
+      <h2>常見問題</h2>
+      <details>
+        <summary>不訂閱也可以進教堂嗎？</summary>
+        <p>可以。用手機瀏覽器就能免費進去，不用下載 App。你可以在任何一張椅子坐下。告解室、禱告、點燭永遠免費。</p>
+      </details>
+      <details>
+        <summary>現在可以訂閱嗎？</summary>
+        <p>兩個訂閱方案都還沒開放，現在不收任何款項。名畫、更大的教堂和收藏都已經做好。</p>
+      </details>
+      <details>
+        <summary>我說的話會留在教堂裡嗎？</summary>
+        <p>告解室裡說的、寫的都不會留下，也不會傳出去。經文對話會在 7 天後刪除，你可以隨時要求刪除自己的資料。即使你選擇留下故事，教堂裡也只會呈現聖經故事和經文。</p>
+      </details>
+      <details>
+        <summary>如果停止訂閱，留下的東西會不見嗎？</summary>
+        <p>不會。停止訂閱後，已經留下的東西都還在。停掉 499 元方案後，牆上放不下的彩窗會收進收藏，隨時可以換回來。</p>
+      </details>
+      <details>
+        <summary>在 LINE 裡回覆我的是誰？</summary>
+        <p>回覆由 AI 產生，不是牧師，也不是上帝在對你說話。這些回覆不能取代醫療或專業協助。</p>
+      </details>
+      <details>
+        <summary>對話用完了，還會給求助電話嗎？</summary>
+        <p>會。說到想結束生命、被人傷害或有立即危險時，會給求助電話（1925、113、110、119）。這不算則數，也不分方案。</p>
+      </details>
+    </section>
+
+    <section id="payment" class="wrap faq info">
+      <h2 tabindex="-1">付款與退款</h2>
+      <p>訂閱還沒開放，現在不收款。<span>開放後照以下規則。</span></p>
+      <details open>
+        <summary>訂閱內容</summary>
+        <p>「與上帝的記憶殿堂」是按月訂閱的線上服務。確認付款後立即開通數位內容，不寄送實體商品。</p>
+        <p>你付的是線上服務費。這筆費用不是捐款，不會轉交任何教會或宗教團體，也不能抵稅。</p>
+      </details>
+      <details open>
+        <summary>付款與發票</summary>
+        <p>方案價格均為新台幣，已含稅。每月以信用卡自動扣款。卡號在藍新金流的付款頁輸入，我們不經手、不保存。付款完成後開立電子發票。</p>
+      </details>
+      <details open>
+        <summary>取消訂閱</summary>
+        <p>你隨時可以取消訂閱。取消後不再扣款，已付費的當月仍可用到期滿。</p>
+      </details>
+      <details open>
+        <summary>退款</summary>
+        <p>只有重複扣款、付款成功卻沒開通且無法補開、扣款金額與頁面不符，或其他依法應退款的情形，才會將款項全額退回原信用卡。</p>
+        <p>請寫信到 <a href="mailto:contact@triplehai.com">contact@triplehai.com</a>，附上訂單編號、付款日期與金額。請勿附上卡號。我們會在收到退款申請後 7 個工作天內回覆。</p>
+      </details>
+      <details open>
+        <summary>七日解除權</summary>
+        <p>對於依法符合例外規定的數位內容，我們會在付款前告知，並請你本人勾選同意後才提供。這些數位內容開通後，不適用七日解除權。</p>
+      </details>
+    </section>
+
+    <section id="terms" class="wrap faq info">
+      <h2 tabindex="-1">服務條款重點</h2>
+      <p>線上教堂沒有實體教堂，也不隸屬任何教會或宗教團體。</p>
+      <p>LINE 經文對話的 AI 回覆不能取代醫療、法律或其他專業協助。</p>
+    </section>
+
+    <section id="privacy" class="wrap faq info">
+      <h2 tabindex="-1">隱私</h2>
+      <p>我們會加密保存你的 LINE 識別碼。系統每小時清理一次，刪除已滿 7 天的經文對話內容。</p>
+      <p>為了回覆你，我們會把對話內容交給 AI 供應商處理，不會另附你的 LINE 識別碼或顯示名稱。</p>
+      <p>你選擇留下的彩窗只記錄是哪段經文或故事。這些紀錄會加密保存。</p>
+      <p>你可以隨時在 LINE 單獨傳送「刪除我的資料」，要求刪除自己的資料。</p>
+    </section>
+
+    <section id="contact" class="wrap faq info">
+      <h2 tabindex="-1">商家資訊</h2>
+      <address>
+        <p>艾鐸有限公司<br>統一編號 62222415<br>台北市信義區吳興街19號</p>
+        <p><a href="mailto:contact@triplehai.com">contact@triplehai.com</a><br>客服時間為週一至週五 10:00 至 18:00，<span>國定假日除外。</span><br>一般客服來信會在 2 個工作天內回覆。</p>
+      </address>
+    </section>
+  </main>
+  <footer class="night">
+    <div class="wrap">
+      <a class="brand" href="#home"><svg class="mark" aria-hidden="true"><use href="#window"/></svg>線上教堂</a>
+      <div class="links">
+        <a href="#home">首頁</a>
+        <a href="#plans">方案說明</a>
+        <a href="https://web-production-d1f4d802.up.railway.app/bible/">查聖經</a>
+        <a href="https://web-production-d1f4d802.up.railway.app/church/">走進教堂</a>
+      </div>
+    </div>
+    <div class="wrap links info-links">
+      <a href="#payment">付款與退款</a>
+      <a href="#terms">服務條款</a>
+      <a href="#privacy">隱私</a>
+      <a href="#contact">商家資訊</a>
+    </div>
+  </footer>
+
+  <script>
+    const picker = document.querySelector('.light-picker');
+    const range = picker.querySelector('input');
+    const buttons = picker.querySelectorAll('button');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let selection = initial;
+    let started = false;
+    let pointer = null;
+
+    function prepareScenes() {
+      scenes.forEach((scene, index) => {
+        if (frames[index]) return;
+        const frame = loadScene(index);
+        frame.style.opacity = index < selection ? 1 : 0;
+      });
+    }
+
+    function paint(position) {
+      const index = Math.round(position);
+      selection = index;
+      range.value = index;
+      range.setAttribute('aria-valuetext', scenes[index].name);
+      buttons.forEach((button, n) => button.setAttribute('aria-pressed', n === index));
+      picker.style.setProperty('--position', (position / 3 * 100) + '%');
+      // Layer each view over the previous one, keeping the aisle in place.
+      const light = reduced.matches ? index : position;
+      frames.forEach((frame, n) => {
+        frame.style.opacity = Math.max(0, Math.min(1, light - n + 1));
+        frame.setAttribute('aria-hidden', n !== index);
+      });
+    }
+
+    function start() {
+      if (started) return;
+      started = true;
+      const img = loadScene(initial).querySelector('img');
+      paint(initial);
+      picker.hidden = false;
+      function preload() {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(prepareScenes, { timeout: 2500 });
+        } else {
+          setTimeout(prepareScenes, 900);
+        }
+      }
+      if (img.complete) preload();
+      else img.addEventListener('load', preload, { once: true });
+    }
+
+    function choose(index) {
+      prepareScenes();
+      daylight.classList.remove('scrubbing');
+      paint(index);
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => choose(index)));
+    range.addEventListener('input', () => choose(range.valueAsNumber));
+
+    function scrub(event) {
+      const box = picker.getBoundingClientRect();
+      const position = (event.clientX - box.left) / box.width * 3;
+      paint(Math.max(0, Math.min(3, position)));
+    }
+    range.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      event.preventDefault();
+      range.focus({ preventScroll: true });
+      pointer = event.pointerId;
+      range.setPointerCapture(pointer);
+      prepareScenes();
+      daylight.classList.add('scrubbing');
+      scrub(event);
+    });
+    range.addEventListener('pointermove', event => {
+      if (pointer === event.pointerId) scrub(event);
+    });
+    range.addEventListener('lostpointercapture', event => {
+      if (pointer !== event.pointerId) return;
+      pointer = null;
+      choose(selection);
+    });
+
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    function route(moveFocus) {
+      const section = document.getElementById(location.hash.slice(1))?.closest('#plans .info');
+      const plans = location.hash === '#plans' || Boolean(section);
+      document.body.classList.toggle('at-plans', plans);
+      const page = plans ? '#plans' : '#home';
+      const heading = section ? section.querySelector('h2') : document.querySelector(page + ' h1');
+      document.title = plans ? heading.textContent + '｜線上教堂' : '線上教堂';
+      document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+        if (link.hash === page) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (!plans) start();
+      if (moveFocus) heading.focus({ preventScroll: true });
+      if (section) section.scrollIntoView();
+      else window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', () => route(true));
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (link.hash !== location.hash || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        route(true);
+      });
+    });
+    route(Boolean(location.hash));
+    window.addEventListener('pageshow', () => {
+      if (location.hash && document.activeElement === document.body) route(true);
+    });
+  </script>
+</body>
+</html>
