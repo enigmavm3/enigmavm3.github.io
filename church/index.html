@@ -308,6 +308,9 @@
     .plan-list .action:hover { background: var(--red) }
     .compare { padding-block: var(--space); background: var(--sand) }
     .compare h2 { margin-bottom: 12px }
+    .compare .lead { max-width: 34em; margin-bottom: 20px; font-size: 19px; line-height: 1.85; text-wrap: pretty }
+    .own td:nth-child(n + 3) { background: #fffaf0; color: var(--ink); font-weight: 600 }
+    .own th { color: var(--red); font-weight: 700 }
     table { border-collapse: collapse; width: 100%; table-layout: fixed; line-height: 1.65; font-size: 16px }
     th, td { border-bottom: 1px solid var(--rule); padding: 22px 14px; text-align: center; font-weight: 400 }
     thead th { font: 600 22px var(--serif); background: var(--wood); color: var(--ivory); position: sticky; top: 0; z-index: 1 }
@@ -427,7 +430,7 @@
       .plan-list article p { line-height: 1.8 }
       .unit { font-size: 13px; margin-left: 3px }
       .compare .wrap { width: 100% }
-      .compare h2, .limits, .common { margin-inline: var(--gutter) }
+      .compare h2, .compare .lead, .limits, .common { margin-inline: var(--gutter) }
       table, thead, tbody { display: block }
       thead { position: sticky; top: 0; z-index: 1 }
       tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
@@ -709,6 +712,7 @@
     <section class="compare">
       <div class="wrap">
         <h2 id="compare-title">各方案有什麼不同？</h2>
+        <p class="lead">免費版的教堂和彩窗，每個人看到的都一樣。訂閱後，你可以挑選聊過的經文或聖經故事做成彩窗。每個人想留下的回憶不同，教堂也就長得不一樣。</p>
         <p class="limits" id="limits">每月能聊多少，試用後公布。</p>
         <table aria-labelledby="compare-title" aria-describedby="limits">
           <thead>
@@ -720,6 +724,14 @@
             </tr>
           </thead>
           <tbody>
+            <tr class="own">
+              <th scope="row">個人化彩窗</th>
+              <td>大家看到的彩窗都一樣</td><td>一扇扇留下來，最多掛 12 扇</td><td>一扇扇留下來，最多掛 24 扇</td>
+            </tr>
+            <tr class="own">
+              <th scope="row">你的教堂</th>
+              <td>大家看到的教堂都一樣</td><td>用你的回憶打造的教堂</td><td>用你的回憶打造，教堂更高更長</td>
+            </tr>
             <tr>
               <th scope="row">LINE 經文對話</th>
               <td>可以在 LINE 對話</td><td>對話上限較高</td><td>對話上限最高</td>
@@ -738,14 +750,6 @@
               <th scope="row">經文與故事</th>
               <td>在對話中閱讀</td>
               <td colspan="2">可在 LINE 對話中選擇留下彩窗、畫作與故事中的物品</td>
-            </tr>
-            <tr>
-              <th scope="row">牆上的彩窗</th>
-              <td>原有的彩窗</td><td>最多留 12 扇</td><td>最多留 24 扇</td>
-            </tr>
-            <tr>
-              <th scope="row">3D 教堂</th>
-              <td>原有的教堂</td><td>原有的教堂</td><td>更高、更長</td>
             </tr>
             <tr>
               <th scope="row">開放狀態</th>
