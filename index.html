@@ -667,5 +667,15 @@ footer a:hover{color:var(--glow)}
   });
 })();
 </script>
+<script>
+// 產品連結點擊 → GA4 事件 product_click（參數 product＝產品資料夾名稱）
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+  if(!a||typeof gtag!=='function')return;
+  var m=/^\/(translator|church|Lagerstroemia|temple|zaoan)\//.exec(a.pathname||'');
+  if(!m||a.hostname!==location.hostname)return;
+  gtag('event','product_click',{product:m[1].toLowerCase(),link_url:a.href});
+},true);
+</script>
 </body>
 </html>
