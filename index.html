@@ -339,6 +339,43 @@ footer a:hover{color:var(--glow)}
 .products-strip .product-links a:hover{color:var(--glow)}
 /* 窄手機：新加的箭頭不佔寬度，避免把原本的字擠到換行 */
 @media (max-width:374px){.ext.tuck{display:inline-block;width:0;text-indent:0}}
+
+/* ---------- 手機版對齊（≤640px 才生效；以上樣式未改） ---------- */
+@media (max-width:640px){
+  /* 產品連結恢復實際高度，讓場景高度把它算進去，不會被 .scene 裁掉 */
+  .scene .product-links{height:auto}
+
+  /* 暗、亮兩層共用同一組列：每一列的高度取兩層中較高的那個，
+     哪一層多換一行，另一層就跟著留白，後面的內容不會錯開。
+     列：上留白｜場景編號｜標題｜引文｜主題行｜下留白（產品連結放這裡） */
+  @supports (grid-template-rows:subgrid){
+    .scene:not(#hero){
+      display:grid;min-height:100vh;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:1fr repeat(4,auto) 1fr;
+    }
+    .scene:not(#hero) .layer,
+    .scene:not(#hero) .inner{
+      display:grid;grid-area:1/1/-1/-1;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:subgrid;
+    }
+    .scene:not(#hero) .layer.lit{position:relative}
+    .scene:not(#hero) .inner{margin:0;min-height:0;align-items:start}
+    #talk .inner{justify-items:start}
+    #alone .inner{justify-items:end}
+    #life .inner{justify-items:center}
+    .scene .scene-no{grid-row:2}
+    .scene .scene-title{grid-row:3}
+    .scene .scene-quote{grid-row:4}
+    .scene .product-line{grid-row:5}
+    .scene .product-links{grid-row:6;padding-bottom:1rem}
+  }
+}
+/* 結尾信箱按鈕：信箱不能斷行，原尺寸比手機還寬；字級隨螢幕縮小並收窄左右內距 */
+@media (max-width:480px){
+  .cta{font-size:min(1.05rem,4vw);padding-left:1.4em;padding-right:1.4em}
+}
 </style>
 </head>
 <body>
